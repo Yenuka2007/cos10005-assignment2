@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations - ReserveBite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ReserveBite</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="recommend.html" class="active">Recommendations</a>
+            <a href="register.html">Register</a>
+            <a href="reservation.html">Reserve</a>
+        </nav>
+    </header>
+    <section>
+        <h2>Find Your Perfect Match</h2>
+        <form id="recommendForm">
+            <label for="diet">Dietary Preference:</label>
+            <select id="diet">
+                <option value="none">None</option>
+                <option value="halal">Halal</option>
+                <option value="vegan">Vegan</option>
+            </select>
+
+            <label for="budget">Budget Range:</label>
+            <select id="budget">
+                <option value="low">Low ($)</option>
+                <option value="medium">Medium ($$)</option>
+                <option value="high">High ($$$)</option>
+            </select>
+
+            <label for="purpose">Dining Purpose:</label>
+            <select id="purpose">
+                <option value="casual">Casual / Quick</option>
+                <option value="business">Study / Business</option>
+                <option value="date">Date Night</option>
+            </select>
+
+            <button type="button" onclick="getRecommendation()">Get Recommendation</button>
+        </form>
+
+        <div id="recResult" style="display:none; margin-top: 20px;">
+            <h3>We Recommend: <span id="recName"></span></h3>
+            <button onclick="bookRecommended()">Book This Restaurant</button>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 ReserveBite Platform.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

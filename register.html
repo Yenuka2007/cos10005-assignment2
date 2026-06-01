@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ReserveBite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ReserveBite</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="recommend.html">Recommendations</a>
+            <a href="register.html" class="active">Register</a>
+            <a href="reservation.html">Reserve</a>
+        </nav>
+    </header>
+    <section>
+        <h2>Create an Account</h2>
+        <div id="regErrors" class="error-box"></div>
+        <form id="registerForm" onsubmit="return validateRegistration(event)">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email">
+
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+
+            <label for="confirmPass">Confirm Password:</label>
+            <input type="password" id="confirmPass" name="confirmPass">
+
+            <label>Gender:</label>
+            <div>
+                <input type="radio" id="male" name="gender" value="Male"> <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="Female"> <label for="female">Female</label>
+                <input type="radio" id="other" name="gender" value="Other"> <label for="other">Other</label>
+            </div>
+
+            <label for="dietPref">Dietary Preferences:</label>
+            <input type="text" id="dietPref" name="dietPref">
+
+            <label for="country">Country/Region:</label>
+            <select id="country" name="country">
+                <option value="Australia">Australia</option>
+                <option value="Sri Lanka">Sri Lanka</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+    <footer>
+        <p>&copy; 2026 ReserveBite Platform.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

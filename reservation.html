@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve - ReserveBite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ReserveBite</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="recommend.html">Recommendations</a>
+            <a href="register.html">Register</a>
+            <a href="reservation.html" class="active">Reserve</a>
+        </nav>
+    </header>
+    <section>
+        <h2>Make a Reservation</h2>
+        <div id="resErrors" class="error-box"></div>
+        <form id="reservationForm" method="POST" action="http://mercury.swin.edu.au/it000000/cos10005/regtest.php" onsubmit="return validateReservation(event)">
+            <label for="resName">Full Name:</label>
+            <input type="text" id="resName" name="resName">
+
+            <label for="resEmail">Email Address:</label>
+            <input type="email" id="resEmail" name="resEmail">
+
+            <label for="resPhone">Phone Number:</label>
+            <input type="text" id="resPhone" name="resPhone">
+
+            <label for="resRestaurant">Restaurant Selection:</label>
+            <select id="resRestaurant" name="resRestaurant" onchange="updateDeposit()">
+                <option value="" data-deposit="0">-- Select --</option>
+                <option value="Yelken Kebabs" data-deposit="10">Yelken Kebabs</option>
+                <option value="Guzman y Gomez" data-deposit="5">Guzman y Gomez</option>
+                <option value="Big Star Cafe" data-deposit="15">Big Star Cafe</option>
+                <option value="The Hang-Out Lounge" data-deposit="20">The Hang-Out Lounge</option>
+                <option value="Volt Cafe" data-deposit="10">Volt Cafe</option>
+                <option value="The Pines Fine Dining" data-deposit="50">The Pines Fine Dining</option>
+            </select>
+
+            <label for="resDate">Reservation Date & Time:</label>
+            <input type="datetime-local" id="resDate" name="resDate">
+
+            <label for="resPeople">Number of People:</label>
+            <input type="number" id="resPeople" name="resPeople" min="1">
+
+            <label for="resRequests">Special Requests (Optional):</label>
+            <textarea id="resRequests" name="resRequests"></textarea>
+
+            <p><strong>Deposit Amount: </strong>$<span id="depositDisplay">0</span></p>
+            <input type="hidden" id="depositAmount" name="depositAmount" value="0">
+
+            <label for="payMethod">Deposit Method:</label>
+            <select id="payMethod" name="payMethod" onchange="togglePayment()">
+                <option value="online">Online Payment</option>
+                <option value="voucher">Voucher</option>
+            </select>
+
+            <div id="voucherDiv" style="display:none;">
+                <label for="voucherCode">Voucher Code (12 digits):</label>
+                <input type="text" id="voucherCode" name="voucherCode">
+            </div>
+
+            <div id="cardDiv">
+                <label for="cardSelect">Card Type:</label>
+                <select id="cardSelect" name="cardSelect">
+                    <option value="visa">Visa/Mastercard</option>
+                    <option value="amex">Amex</option>
+                </select>
+                <label for="cardNumber">Credit Card Number:</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="Fake card info only">
+            </div>
+
+            <label for="billingEmail">Billing Email Address:</label>
+            <input type="email" id="billingEmail" name="billingEmail">
+            <input type="checkbox" id="sameEmail" onchange="copyEmail()"> <label for="sameEmail">Same as email address</label>
+
+            <button type="submit">Complete Reservation</button>
+        </form>
+    </section>
+    <footer>
+        <p>&copy; 2026 ReserveBite Platform.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
